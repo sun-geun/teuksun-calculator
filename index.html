@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>특순통치 3단계 계산기 v9.6 · 특순통치</title>
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>특순통치 3단계 계산기 v9.7 · 특순통치</title>
 <style>.nonpay-tip{display:block;color:#856752;font-size:10px;line-height:1.5;margin-top:5px;max-width:210px;border-top:1px dashed #e7d9c4;padding-top:5px}.nonpay-proof{color:#8c624a;margin-top:6px;font-size:11px;line-height:1.5;padding:6px 8px;border-left:2px solid #dfb39c;background:#fcf7f1}.cost-method{min-width:210px}
 
 :root{--red:#ef3b24;--redsoft:#fff0eb;--ink:#1d2b3c;--muted:#657387;--line:#e2e7ef;--bg:#f5f7fa;--white:#fff;--soft:#f8fafc;--green:#0f766e;--warn:#b45309}
@@ -290,7 +290,7 @@ body{background:var(--bg);color:var(--ink);font-size:14px;line-height:1.6}
 
 
 
-.simple-inputs{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:0 0 14px}
+.simple-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:0 0 14px}
 .simple-select{width:100%;background:#fff;border:1px solid #cfd8e5;border-radius:9px;padding:11px 12px;color:var(--ink)}
 .simple-benefit{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff5f1;border:1px solid #f6c7bb;border-radius:13px;padding:18px 21px;margin:0 0 15px}
 .simple-benefit span{display:block;font-weight:750;color:#7b4237;font-size:14px}
@@ -318,6 +318,16 @@ body{background:var(--bg);color:var(--ink);font-size:14px;line-height:1.6}
 .simple-case-row{align-items:start}
 .simple-case-row>div{min-width:0}
 .simple-case-row strong{flex-shrink:0}
+.simple-response{border-top:1px dashed #dce3eb;margin-top:12px;padding-top:11px}
+.simple-response-title{font-size:12px;color:#26374c;font-weight:800;margin-bottom:9px}
+.simple-response-case{padding:9px 11px;border:1px solid #e5e9f0;border-radius:9px;margin-top:7px;background:#f8fafc}
+.simple-response-case b{font-size:11px;color:#3a5067}
+.simple-response-case .simple-case-row{margin-top:5px}
+.simple-response-case .simple-case-row strong{font-size:15px}
+.simple-response-case .simple-difference{border-top:1px solid #e4eaf0;margin-top:6px;padding-top:6px}
+.simple-difference strong{color:#b53c29}
+.simple-cost-scope{font-size:11px;color:#68798a;line-height:1.5;margin-top:12px}
+@media(min-width:741px) and (max-width:1010px){.simple-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .simple-details{margin-top:6px}
 .focus-include{display:inline-flex;align-items:center;gap:7px;font-weight:500!important;font-size:12px!important;margin:7px 0 0!important;color:#53657a!important;cursor:pointer}
 .focus-include input{accent-color:#ef3b24}
@@ -334,7 +344,7 @@ body{background:var(--bg);color:var(--ink);font-size:14px;line-height:1.6}
 @media(max-width:740px){.simple-inputs,.simple-cost-grid{grid-template-columns:1fr}.simple-benefit{padding:15px}.simple-benefit strong{font-size:23px}.simple-case{padding:16px}.simple-case-cost strong{font-size:24px}}
 </style></head><body>
 <div class="top"><div class="top-inner"><div class="brand">보험 <em>· 특순통치</em> / MERITZ FIRE &amp; MARINE</div><div class="maker">오선근 CM</div></div></div>
-<main class="shell"><div class="intro"><div><div class="over">특순통치 · 교육·상담용</div><h1>특정순환계질환 통합치료비 계산기</h1><p>담보 선택 → 행위별 보장금액 → 치료비 간편 비교</p></div><div class="intro-actions"><button class="btn primary summary-launch" id="summaryTopBtn" type="button">요약정리</button><div class="version">v9.6 · 3단계</div></div></div>
+<main class="shell"><div class="intro"><div><div class="over">특순통치 · 교육·상담용</div><h1>특정순환계질환 통합치료비 계산기</h1><p>담보 선택 → 행위별 보장금액 → 치료비 간편 비교</p></div><div class="intro-actions"><button class="btn primary summary-launch" id="summaryTopBtn" type="button">요약정리</button><div class="version">v9.7 · 3단계</div></div></div>
 <nav class="quick no-print"><a href="#step1"><b>STEP 01</b>담보 선택·보장범위</a><a href="#step2"><b>STEP 02</b>행위별 보장금액</a><a href="#step3"><b>STEP 03</b>치료비 비교</a></nav>
 <section id="step1" class="step"><div class="stephead"><h2><span>STEP 01</span>담보 선택</h2><span class="muted">가입금액 선택 즉시 보장코드가 표시됩니다</span></div>
 <div id="planGrid" class="plan-grid"></div><div id="limitNotice" role="status"></div>
@@ -354,10 +364,10 @@ body{background:var(--bg);color:var(--ink);font-size:14px;line-height:1.6}
 <div class="stephead"><h2><span>STEP 03</span>치료비와 보험금 비교</h2><span class="muted">치료 1개 선택 · 결과 자동 계산</span></div>
 <div class="simple-inputs">
 <div class="field"><label for="focusTreatment">치료항목 선택</label><select id="focusTreatment" class="simple-select"></select></div>
-<div class="field"><label for="coverageScenario">보험금 계산 담보</label><select id="coverageScenario" class="simple-select"><option value="standard">일반형 + 상급형</option><option value="expanded">주요손상및질환형</option></select></div>
+<div class="field"><label for="coverageScenario">보험금 계산 담보</label><select id="coverageScenario" class="simple-select"><option value="standard">일반형 + 상급형</option><option value="expanded">주요손상및질환형</option></select></div><div class="field"><label for="costTier">요약정리 진료비 사례</label><select id="costTier" class="simple-select"><option value="normal">일반 사례</option><option value="high">고액 사례</option></select></div>
 </div>
 <div class="simple-benefit"><div><span>STEP 2 예상 정액보험금</span><small>가입한 담보의 약관상 지급요건 충족 가정</small></div><strong id="singleBenefit">—</strong></div>
-<p class="simple-card-guide">아래는 <strong>치료비 자체</strong>와, 그 치료비에 가정 부담률을 적용한 <strong>환자부담 비교 금액</strong>입니다. 실제 병원에서 내야 할 금액을 예측한 결과는 아닙니다.</p>
+<p class="simple-card-guide">아래 <strong>참고 진료비</strong>에는 입원 1건의 연구비용, 건강보험 행위료, 교육용 환산값이 혼합되어 있습니다. <strong>예상 보험금 − 가정 환자부담금</strong>을 산정특례 적용·미적용 각각 비교합니다. 진료비 전체가 급여라는 가정이므로 실제 병원 청구액이나 보험금 확정액은 아닙니다.</p>
 <div id="simpleCompare" class="simple-cost-grid" aria-live="polite"></div>
 <details class="codes summary-select-details" id="summarySelectDetails">
  <summary>요약본에 넣을 치료행위 선택 <strong id="summarySelectedCount" class="summary-select-count">1개 선택</strong></summary>
@@ -371,7 +381,7 @@ body{background:var(--bg);color:var(--ink);font-size:14px;line-height:1.6}
 <p class="simple-help">산정특례는 인정된 질환·기간·급여비용에만 적용됩니다. 비급여·선별급여 등 실제 청구항목은 여기서 계산하지 않습니다. <strong>특히 CRRT를 받는다고 산특 5%가 자동 적용되는 것은 아닙니다.</strong></p>
 <details class="codes simple-details"><summary>치료비 근거·계산기준 자세히 보기</summary>
 <div id="simpleProof" class="smallprint" style="margin-top:12px"></div>
-<p class="smallprint">일반 사례: P50 또는 평균. 고액 사례: 실측 P75 또는 평균×1.5 교육용 가정. CRRT는 공단 지급액을 환산한 비용 모델, 저체온요법은 ICU 환자군 대리통계입니다. 산특 대상 질환·기간·급여요건은 별도 확인해야 합니다.</p>
+<p class="smallprint">일반 사례는 실측 중앙값·평균 또는 모델값이며, 고액 사례는 실측 75백분위 또는 평균×1.5 교육 가정입니다. CRRT는 공단 지급액 역산 추정, 저체온요법은 ICU 환자군의 대리통계입니다. 입원 1건의 총비용은 병원에서 실제 청구한 개인별 비용과 다르며, 산정특례는 해당 질환·치료·기간의 급여에만 적용됩니다.</p>
 <div class="table-scroll" style="margin-top:10px"><table class="proof-table"><thead><tr><th>치료항목</th><th>일반/고액</th><th>근거 범위</th><th>출처</th></tr></thead><tbody id="proofBody"></tbody></table></div>
 </details>
 </section>
@@ -436,8 +446,12 @@ const RULE={MRI:'급여 / 연간 1회',PET:'급여 / 연간 1회',CT:'급여 / �
 const STEP3_DATA={"MRI":{"normal":24.6,"high":49.2,"period":"검사 1회 / 2회","basis":"1회 수가","upper":"2회 가정","scope":"검사 수가. 조영제·추가진료 제외.","url":"https://check-app.docple-plus.com/sugabook/node/66","kind":"test"},"PET":{"normal":33.8,"high":67.6,"period":"검사 1회 / 2회","basis":"1회 수가","upper":"2회 가정","scope":"심근 PET 촬영 행위료, 방사성의약품 별도.","url":"https://check-app.docple-plus.com/sugabook/node/68","kind":"test"},"CT":{"normal":7.5,"high":14.9,"period":"검사 1회 / 2회","basis":"1회 수가","upper":"2회 가정","scope":"비조영 두부 CT 행위료, 조영·CTA 별도.","url":"https://check-app.docple-plus.com/sugabook/node/65","kind":"test"},"TPA":{"normal":503,"high":754,"period":"투여 1회·입원 1건","basis":"입원 평균","upper":"평균×1.5 가정","scope":"국내 뇌경색 tPA 단독 입원 청구비 평균.","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC9626611/","kind":"inpatient"},"CRRT":{"normal":2099,"high":4060,"period":"CRRT 시행 환자 입원 1건","basis":"공단 지급액 역산","upper":"공단 P75 역산","scope":"공단 지급액 ÷ 0.8 교육용 급여비용 추정. 실제 총진료비 아님.","url":"https://www.mdpi.com/2077-0383/11/9/2392","kind":"inpatient"},"VENT":{"normal":2279,"high":3660,"period":"인공호흡 중앙값 11일","basis":"실측 P50","upper":"실측 P75","scope":"국내 호흡기 ICU 환자 515명 입원비, 연구환율 1,140.10원.","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC8918707/","kind":"inpatient"},"HYPO":{"normal":1047,"high":1570,"period":"체온 유지 중앙값 28시간","basis":"ICU 대리 평균","upper":"평균×1.5 가정","scope":"TTM 직접입원비 아님. 국내 ICU 전체 환자 대리자료.","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC9819529/","kind":"inpatient"},"ECMO":{"normal":4006,"high":6009,"period":"ECMO 평균 1.6일·입원 1건","basis":"ARDS 시행군 입원 평균","upper":"평균×1.5 가정","scope":"국내 ARDS-ECMO 입원비 평균. 심장 ECMO 전용 아니며 부분체외순환 약관 대조 필요.","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC8959791/","kind":"inpatient"},"ICU":{"normal":590,"high":989,"period":"중환자실 치료 포함 입원 1건","basis":"실측 P50","upper":"실측 P75","scope":"국내 중환자실 생존 퇴원군 입원 전체비용.","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC7167400/","kind":"inpatient"},"SURG":{"normal":4329,"high":6493,"period":"CABG 수술·입원 1건","basis":"수술 평균","upper":"평균×1.5 가정","scope":"관상동맥우회수술 사례. 모든 수술에 일반화 불가.","url":"https://www.yna.co.kr/view/AKR20260830037800530","kind":"inpatient"},"REHAB_IN":{"normal":1026,"high":1797,"period":"입원 중 재활 시행군 입원 1건","basis":"실측 P50","upper":"실측 P75","scope":"ICU 재활 시행 생존자의 입원 총비용, 다른 입원비와 중복 가능.","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC7167400/","kind":"inpatient"},"REHAB_OUT":{"normal":2.3,"high":5.6,"period":"4회 / 10회 치료","basis":"4회 행위료 가정","upper":"10회 행위료 가정","scope":"외래 단순운동치료. 동반 진료비 미포함.","url":"https://doccent.com/act/code/MM101","kind":"outpatient"}};
 function costScenario(id){
  const r=STEP3_DATA[id],gross=S.costTier==='high'?r.high:r.normal;
- const rate=S.copayMode==='special'&&r.kind!=='outpatient'?0.05:(r.kind==='test'?0.60:r.kind==='outpatient'?0.40:0.20);
- return {r,gross,rate,burden:Math.round(gross*rate*10)/10};
+ const ordinaryRate=r.kind==='test'?0.60:r.kind==='outpatient'?0.40:0.20;
+ const specialRate=r.kind==='outpatient'?null:0.05;
+ const ordinaryBurden=Math.round(gross*ordinaryRate*10)/10;
+ const specialBurden=specialRate===null?null:Math.round(gross*specialRate*10)/10;
+ const rate=S.copayMode==='ordinary'||specialRate===null?ordinaryRate:specialRate;
+ return {r,gross,rate,burden:Math.round(gross*rate*10)/10,ordinaryRate,specialRate,ordinaryBurden,specialBurden};
 }
 function costOverlaps(ids){return ids.length>1&&ids.some(id=>STEP3_DATA[id].kind==='inpatient');}
 const blank=()=>({plans:{normal:5000,upper:5000,expanded:0},period:'after',grade:3,injuryCase:'disease',eligibleUpper:true,selected:{CRRT:true},focusTreatment:'CRRT',costs:{},days:{REHAB_IN:1,REHAB_OUT:1},noOverlap:true,scenario:'standard',costTier:'normal',copayMode:'special'});
@@ -518,23 +532,32 @@ function renderCosts(){
  const id=SEQ.includes(S.focusTreatment)?S.focusTreatment:'CRRT';
  S.focusTreatment=id;
  const item=ITEMS.find(x=>x.id===id),r=STEP3_DATA[id],pay=benefitPreview(id).amount;
- const specialRate=r.kind==='outpatient'?null:0.05;
  const ordinaryRate=r.kind==='test'?0.60:r.kind==='outpatient'?0.40:0.20;
- $('focusTreatment').value=id;$('coverageScenario').value=S.scenario;
+ const specialRate=r.kind==='outpatient'?null:0.05;
+ $('focusTreatment').value=id;$('coverageScenario').value=S.scenario;$('costTier').value=S.costTier;
  $('singleBenefit').textContent=money(pay);
- const card=(tier,gross,label)=>`<div class="simple-case ${tier==='고액 사례'?'high':''}">
- <div class="simple-case-header"><b>${tier}</b><span>${escapeHTML(label)}</span></div>
- <div class="simple-case-cost">
-  <small>참고 진료비 · ${r.kind==='inpatient'?'입원 1건':'검사·외래 시행횟수'} 기준</small>
-  <strong>${money(gross)}</strong>
-  <span class="simple-case-sublabel">${r.kind==='inpatient'?'입원 전체비용 통계 또는 교육용 추정':'검사·외래 행위료 기준 사례'}</span>
- </div>
- <div class="simple-case-rows">
-  <div class="simple-case-explain"><b>아래 금액은 환자부담액을 가정한 산술 예시입니다.</b></div>
-  <div class="simple-case-row"><div><span>산특 적용 가정 (5%)</span><small class="simple-case-formula">${specialRate===null?'외래재활은 이 항목을 계산하지 않음':`${money(gross)} × 5%`}</small></div><strong class="special">${specialRate===null?'해당 없음':money(Math.round(gross*specialRate*10)/10)}</strong></div>
-  <div class="simple-case-row"><div><span>산특 미적용 가정 (${Math.round(ordinaryRate*100)}%)</span><small class="simple-case-formula">${money(gross)} × ${Math.round(ordinaryRate*100)}%</small></div><strong>${money(Math.round(gross*ordinaryRate*10)/10)}</strong></div>
- </div>
- </div>`;
+ const caseResponse=(title,rate,burden)=>{
+  if(rate===null)return '<div class="simple-response-case"><b>'+title+'</b><p class="simple-card-guide">외래재활은 5% 가정 계산 대상에서 제외합니다.</p></div>';
+  const delta=Math.round((pay-burden)*10)/10;
+  const txt=delta<0?'가정 환자부담 부족 '+money(Math.abs(delta)):'가정 환자부담 대비 차액 +'+money(delta);
+  return `<div class="simple-response-case"><b>${title} (${Math.round(rate*100)}% 가정)</b>
+  <div class="simple-case-row"><span>가정 환자부담금</span><strong>${money(burden)}</strong></div>
+  <div class="simple-case-row simple-difference"><span>보험금 − 가정 부담금</span><strong>${escapeHTML(txt)}</strong></div></div>`;
+ };
+ const card=(tier,gross,label)=>{
+  const special=specialRate===null?null:Math.round(gross*specialRate*10)/10;
+  const ordinary=Math.round(gross*ordinaryRate*10)/10;
+  const basis=r.kind==='inpatient'?'입원 1건의 연구비용 또는 추정값':'검사·외래 행위료 사례';
+  return `<div class="simple-case ${tier==='고액 사례'?'high':''}">
+  <div class="simple-case-header"><b>${tier}</b><span>${escapeHTML(label)}</span></div>
+  <div class="simple-case-cost"><small>참고 진료비 · ${escapeHTML(r.period)}</small><strong>${money(gross)}</strong>
+  <span class="simple-case-sublabel">${basis}</span></div>
+  <div class="simple-response"><div class="simple-response-title">STEP 2 예상 보험금 ${money(pay)}을 환자부담 가정과 비교</div>
+  ${caseResponse('산정특례 적용',specialRate,special)}
+  ${caseResponse('산정특례 미적용',ordinaryRate,ordinary)}</div>
+  <div class="simple-cost-scope">근거 범위: ${escapeHTML(r.scope)}</div>
+  </div>`;
+ };
  $('simpleCompare').innerHTML=card('일반 사례',r.normal,r.basis)+card('고액 사례',r.high,r.upper);
  $('simpleProof').innerHTML=`<strong>${escapeHTML(item.name)}</strong> · ${escapeHTML(r.period)}<p>${escapeHTML(r.scope)}</p><p><a href="${escapeHTML(r.url)}" target="_blank" rel="noopener noreferrer">원자료 보기</a></p>`;
  renderSummarySelection();
@@ -591,6 +614,7 @@ function setup(){
   $('summarySelectAll').onclick=()=>{S.selected=Object.fromEntries(SEQ.map(id=>[id,true]));renderSummarySelection();};
   $('summarySelectNone').onclick=()=>{S.selected={};renderSummarySelection();};
   $('coverageScenario').onchange=e=>{S.scenario=e.target.value;renderCosts();};
+  $('costTier').onchange=e=>{S.costTier=e.target.value;renderCosts();};
   $('printBtn').onclick=()=>window.print();
   $('saveBtn').onclick=()=>download('특순통치_상담사례_v7.json',JSON.stringify({version:'7.0',state:{...S,costs:{},days:{REHAB_IN:1,REHAB_OUT:1}}},null,2),'application/json');
   $('loadBtn').onclick=()=>$('file').click();
@@ -635,10 +659,16 @@ function summaryData(){
    const pay=checked?sx.rows[id].pay:benefitPreview(id).amount;
    return {id,name:it.name,group:it.group,checked,pay,qty:1,cost:c.gross,burden:c.burden,
       difference:Math.round((pay-c.burden)*10)/10,typical:r.period,priceKind:r.basis,
+      specialBurden:c.specialBurden,ordinaryBurden:c.ordinaryBurden,
+      specialDifference:c.specialBurden===null?null:Math.round((pay-c.specialBurden)*10)/10,
+      ordinaryDifference:Math.round((pay-c.ordinaryBurden)*10)/10,ordinaryRate:c.ordinaryRate,
       noncovered:money(c.burden),noncoveredDescription:(c.rate*100).toFixed(0)+'% 가정',grade:'교육용'};
   });
 
-  return {date:new Date().toLocaleDateString('ko-KR'),plans:{...S.plans},
+  const included=costs.filter(c=>c.checked);
+  const totalSpecial=included.some(c=>c.specialBurden===null)?null:included.reduce((v,c)=>v+c.specialBurden,0);
+  const totalOrdinary=included.reduce((v,c)=>v+c.ordinaryBurden,0);
+  return {date:new Date().toLocaleDateString('ko-KR'),plans:{...S.plans},totalSpecial,totalOrdinary,
     period:S.period,grade:S.grade,injuryCase:S.injuryCase,scenario:S.scenario,costTier:S.costTier,copayMode:S.copayMode,
     eligibleUpper:S.eligibleUpper,noOverlap:S.noOverlap,
     selectedIds:[...sx.selectedIds],total:sx.total,totalCost:sx.totalCost,
@@ -654,7 +684,12 @@ function summaryFoot(n,d){return `<div class="rs-foot"><span>교육·상담용 �
 const sumValue=n=>n?money(n):'—';
 function renderSummaryBenefitRow(r){return `<tr><td><b>${escapeHTML(r.name)}</b><small>${escapeHTML(r.rule)}</small></td><td>${sumValue(r.normal)}</td><td>${sumValue(r.upper)}</td><td>${sumValue(r.expanded)}</td><td class="rs-positive">${sumValue(r.normal+r.upper)}</td></tr>`;}
 function renderSummaryCostRow(r){
- return `<tr class="${r.checked?'rs-picked':''}"><td class="rs-name"><span class="${r.checked?'rs-checked':'rs-unchecked'}">${r.checked?'선택':'미선택'}</span>${escapeHTML(r.name)}</td><td>${escapeHTML(r.typical)}</td><td>${money(r.cost)}<small>${escapeHTML(r.priceKind)}</small></td><td>${money(r.burden)}<small>${escapeHTML(r.noncoveredDescription)}</small></td><td class="rs-positive">${money(r.pay)}</td><td>${money(r.difference)}</td></tr>`;
+ const special=r.specialBurden===null?'해당 없음':money(r.specialBurden);
+ const specialDiff=r.specialDifference===null?'5% 시나리오 제외':'차액 '+money(r.specialDifference);
+ return `<tr class="${r.checked?'rs-picked':''}"><td class="rs-name"><span class="${r.checked?'rs-checked':'rs-unchecked'}">${r.checked?'선택':'미선택'}</span>${escapeHTML(r.name)}</td>
+ <td>${escapeHTML(r.typical)}</td><td>${money(r.cost)}<small>${escapeHTML(r.priceKind)}</small></td>
+ <td>${special}<small>${specialDiff}</small></td><td>${money(r.ordinaryBurden)}<small>차액 ${money(r.ordinaryDifference)}</small></td>
+ <td class="rs-positive">${money(r.pay)}</td></tr>`;
 }
 function renderSummaryPreview(d){
   const period=d.period==='after'?'계약 1년 경과 후':'계약 1년 경과 전';
@@ -676,16 +711,16 @@ function renderSummaryPreview(d){
   if(d.selectedIds.length===0)sumDisplay='<div class="rs-note rs-warning">선택된 치료행위가 없습니다. 아래 12개 행은 가입담보의 개별 비교 예시이며, 합계는 계산하지 않았습니다.</div>';
   else if(!d.canSum)sumDisplay='<div class="rs-note rs-warning">입원 1건 비용이 여러 선택행에서 겹칠 수 있어 합산을 제외했습니다. 보험금 합계만 참고하십시오.</div>';
   else sumDisplay='';
-  const totalCostText=d.canSum?money(d.totalCost):'합계 보류';
-  const totalDiffText=d.canSum?money(d.total-d.totalCost):'합계 보류';
+  const totalSpecialText=d.canSum?(d.totalSpecial===null?'적용 대상 구분 필요':money(d.totalSpecial)):'합계 제외';
+  const totalOrdinaryText=d.canSum?money(d.totalOrdinary):'합계 제외';
   $('summaryPage2').innerHTML=`<div class="rs-brand"><div>보험 <b>· 특순통치</b> / MERITZ FIRE &amp; MARINE</div><span>보험 교육·상담</span></div>
   <div class="rs-eyebrow">SUMMARY REPORT · 02</div><h2 class="rs-title">치료비 · 예상 보험금 비교</h2><div class="rs-subtitle">STEP 3의 선택행과 비용 기준값 자동 반영　|　${d.date}</div>
   <div class="rs-condition" style="margin-bottom:8px"><div><span>비교 대상 질병군</span><b>${family}</b></div><div><span>보험 계약 경과</span><b>${period}</b></div><div><span>선택한 치료행위</span><b>${d.selectedIds.length} / ${SEQ.length}개</b></div><div><span>상급형 의료기관</span><b>${d.eligibleUpper?'조건 충족 가정':'조건 미충족'}</b></div></div>
-  <div class="rs-section-head">12개 치료행위 비교 <small>일반·고액 비용 · 환자부담 가정 · 정액보험금</small></div>
-  <table class="rs-table rs-comp-table"><colgroup><col style="width:22%"><col style="width:13%"><col style="width:16%"><col style="width:18%"><col style="width:15%"><col style="width:16%"></colgroup><thead><tr><th>치료행위</th><th>시행 횟수·기간</th><th>기준 진료비</th><th>환자부담 가정</th><th>예상 보험금</th><th>차액</th></tr></thead><tbody>${SUM_ORDER.map(g=>`<tr class="rs-group"><td colspan="6">${g}</td></tr>`+d.costs.filter(x=>x.group===g).map(renderSummaryCostRow).join('')).join('')}</tbody></table>
-  <div class="rs-total"><div><small>선택행 예상 보험금</small><b>${money(d.total)}</b></div><div><small>선택행 환자부담 가정</small><b>${totalCostText}</b></div><div><small>보험금 − 환자부담 가정</small><b>${totalDiffText}</b></div></div>
+  <div class="rs-section-head">12개 치료행위 대응 비교 <small>${d.costTier==='high'?'고액':'일반'} 사례 · 산특 적용/미적용 · 단위: 만원</small></div>
+  <table class="rs-table rs-comp-table"><colgroup><col style="width:22%"><col style="width:13%"><col style="width:16%"><col style="width:18%"><col style="width:18%"><col style="width:13%"></colgroup><thead><tr><th>치료행위</th><th>시행 횟수·기간</th><th>기준 진료비</th><th>산특 5% 부담·차액</th><th>미적용 부담·차액</th><th>예상 보험금</th></tr></thead><tbody>${SUM_ORDER.map(g=>`<tr class="rs-group"><td colspan="6">${g}</td></tr>`+d.costs.filter(x=>x.group===g).map(renderSummaryCostRow).join('')).join('')}</tbody></table>
+  <div class="rs-total"><div><small>선택행 예상 보험금</small><b>${money(d.total)}</b></div><div><small>산특 5% 부담 가정</small><b>${totalSpecialText}</b></div><div><small>미적용 부담 가정</small><b>${totalOrdinaryText}</b></div></div>
   <div class="rs-note" style="margin-top:10px">선택행 보험금에는 STEP 3의 연간 한도 절사를 반영합니다. <b>미선택행</b>은 개별 행위 예시입니다. 중복 가능한 입원 치료비는 합산하지 않습니다. ${d.capHits.length?'연간 한도 제한 항목 있음.':'연간 한도 제한 없음(기지급 보험금 미반영).'}</div>
-  <div class="rs-note rs-warning" style="margin-top:7px">일반·고액에는 실측 통계와 교육용 대리·추정값이 혼합됩니다. 환자부담은 급여 5%·20% 등 가정 계산이며 비급여·산특 요건·선별급여는 반영하지 않습니다. 수술비 사례는 관상동맥우회수술 기준입니다.</div>
+  <div class="rs-note rs-warning" style="margin-top:7px">연구 입원비·수가·추정값을 혼용한 교육용 비교입니다. 모든 참고 진료비가 급여라는 가정으로 산특 5% / 미적용 20·40·60%를 산술 적용했습니다. 실제 비급여·선별급여·산특 인정기간 등은 반영하지 않았습니다. 수술은 관상동맥우회수술 입원 1건 사례입니다.</div>
   ${sumDisplay}${summaryFoot(2,d)}`;
 }
 function openSummary(){
@@ -742,10 +777,10 @@ function summaryCanvas(d,pageNo){
   txt(`비교 대상 : ${fam}`,60,160,11,true);
   txt(`선택 ${d.selectedIds.length}/${SEQ.length}개`,390,160,11,true,C.red);
   txt(`계약 ${d.period==='after'?'1년 경과 후':'1년 경과 전'} · 상급 의료기관 ${d.eligibleUpper?'요건 충족 가정':'요건 미충족'}`,60,177,10,false,C.muted);
-  section('12개 치료행위 비교',209,'일반·고액 기준과 환자부담 가정');
+  section('12개 치료행위 대응 비교',209,`${d.costTier==='high'?'고액':'일반'} 사례 · 산특 적용 / 미적용 (금액 만원)`);
   const col=[48,230,315,413,532,638,746];
   rect(48,219,698,30,C.light);
-  const heads=['치료행위','시행','진료비','환자부담','보험금','차액'];
+  const heads=['치료행위','시행','진료비','산특5%','미적용','보험금'];
   heads.forEach((h,i)=>txt(h,i?col[i+1]-5:col[0]+7,239,10,true,C.muted,i?'right':'left'));
   let y=250;
   for(const g of SUM_ORDER){rect(48,y,698,21,'#fff4ef');txt(g,56,y+15,11,true,C.red);y+=21;
@@ -755,18 +790,20 @@ function summaryCanvas(d,pageNo){
     multiline(r.name,71,y+15,152,10,14,2,C.ink,true);
     multiline(r.typical,229,y+15,78,9,13,2,C.muted);
     txt(r.cost===null?'미산정':fmt(r.cost),407,y+15,10,true,C.ink,'right');
-    multiline(r.noncovered,422,y+15,105,10,13,2,C.muted);
-    txt(fmt(r.pay),635,y+15,10,true,C.red,'right');
-    txt(r.difference===null?'보류':fmt(r.difference),742,y+15,10,true,C.ink,'right');
+    txt(r.specialBurden===null?'—':fmt(r.specialBurden),525,y+15,10,true,C.ink,'right');
+    txt(r.specialDifference===null?'제외':'차액 '+fmt(r.specialDifference),525,y+30,8.6,false,C.muted,'right');
+    txt(fmt(r.ordinaryBurden),635,y+15,10,true,C.ink,'right');
+    txt('차액 '+fmt(r.ordinaryDifference),635,y+30,8.6,false,C.muted,'right');
+    txt(fmt(r.pay),742,y+15,10,true,C.red,'right');
     line(48,y+h,746,y+h,C.line,.7);y+=h;
    }
   }
   const totalsY=Math.min(y+14,930);
-  [[`선택 보험금`,money(d.total)],[`환자부담 가정`,d.canSum?money(d.totalCost):'합계 제외'],[`보험금 − 환자부담`,d.canSum?money(d.total-d.totalCost):'합계 제외']].forEach(([k,v],i)=>{
+  [[`선택 보험금`,money(d.total)],[`산특 5% 가정`,d.canSum?(d.totalSpecial===null?'적용 제외':money(d.totalSpecial)):'합계 제외'],[`미적용 부담 가정`,d.canSum?money(d.totalOrdinary):'합계 제외']].forEach(([k,v],i)=>{
     const x=48+i*236;rect(x,totalsY,226,67,i===2?C.warm:C.light,i===2?'#f5c8bb':C.line,6);txt(k,x+12,totalsY+22,11,false,C.muted);txt(v,x+12,totalsY+49,17,true,i===2?C.red:C.ink);
   });
   rect(48,totalsY+78,698,69,'#fff8ef','#efdec7',6);
-  const caution='연구 통계와 교육용 추정·대리값이 섞여 있습니다. 환자부담은 해당 급여 모두에 5% 또는 20% 등을 가정한 예시이며 실제 산특 요건·비급여·선별급여는 별도입니다. 입원비 중복 합산 금지.';
+  const caution='연구 입원비·수가·추정이 혼합된 교육값입니다. 모든 참고비용이 급여라는 가정으로 산특 5% / 미적용 20·40·60%를 산술 적용했습니다. 실제 비급여·산특 인정기간·부담률과 다르며 여러 입원비는 합산하지 않습니다.';
   multiline(caution,60,totalsY+97,674,9.6,15,4,'#7b5b35');
   foot(2);
  }
