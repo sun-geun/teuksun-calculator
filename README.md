@@ -1,14 +1,31 @@
 # 특순통치 계산기
 
-이 저장소는 특순통치 3단계 통합계산기 v9의 독립 배포본입니다.
+특정순환계질환 통합치료비 교육·상담용 시뮬레이터입니다.
 
-## GitHub Pages 공개 설정
+- **최신 파일:** v9.7 (2026-12-08)
+- **배포 경로:** https://sun-geun.github.io/teuksun-calculator/
+- **실행 파일:** `index.html` (GitHub Pages의 `main` 브랜치 루트)
 
-1. GitHub에 `sun-geun/teuksun-calculator`라는 **공개(Public)** 저장소를 생성합니다.
-2. 저장소 최상위(`main` 브랜치의 `/`)에 `index.html`과 `.nojekyll`을 올립니다.
-3. Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main`, Folder: `/ (root)` → Save.
-4. 배포 성공 후 `https://sun-geun.github.io/teuksun-calculator/`를 실제로 열어 확인합니다.
+## 주요 기능
 
-> 독립 저장소 생성 및 Pages 설정이 완료되기 전에는 위 웹 주소가 동작하지 않습니다.
+1. STEP 01 — 일반형·상급형·주요손상및질환형 담보 및 가입금액 선택
+2. STEP 02 — 12개 검사·치료행위별 약관 지급요건 충족을 가정한 정액보험금
+3. STEP 03 — 일반·고액 비용 사례별 산정특례 적용 5% 및 미적용 부담률 가정과 예상 보험금 차액 비교
+4. 요약정리 — A4 2페이지 미리보기, 이미지 2장 ZIP 저장, PDF 인쇄
 
-배포한 `index.html`은 기존 v9 계산기의 계산 로직을 그대로 유지하고, 기존에 사용하지 않기로 한 교육 브랜드 표기만 정리한 파일입니다.
+## 치료비 데이터 해석
+
+12개 항목의 참고금액은 연구에서 관측한 입원 1건 비용, 공단 지급액을 역산한 추정액, 건강보험 행위수가, 다른 중환자군의 대리통계, 시행횟수별 교육용 가정이 혼합되어 있습니다. **모든 항목이 실제 환자의 총진료비이거나 개별 병원의 최종 청구액인 것은 아닙니다.**
+
+산정특례 5%와 미적용 20%·40%·60% 계산은 비교용 가정입니다. 실제 적용 여부와 본인부담률은 질환·행위·기관·기간 및 비급여·선별급여 여부에 따라 다릅니다. 예상 보험금도 실제 가입한 특약의 약관 지급요건 확인이 필요합니다.
+
+## 원본 보존
+
+- v9.6 수정 전 원본: `backups/index_v9.6_before_cost_response_20261208.html`
+- v9.7에서 가입금액별 보험금 지급표와 치료비 기준 숫자는 변경하지 않았으며, STEP 03과 요약정리의 비교·표시 방식을 개선했습니다.
+
+## GitHub Pages 설정
+
+Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` → Folder: `/(root)`
+
+공개 주소의 실시간 반영 여부는 GitHub Pages 배포 상태에서 확인해야 합니다.
